@@ -1,6 +1,13 @@
 class Solution(object):
     def twoSum(self, nums, target):
+        num_index = {}
+        result = []
         for i in range(len(nums)):
-            c = target - nums[i]
-            if c in nums[i + 1:]:
-                return [i, nums.index(c,i+1)]
+            current = nums[i] 
+            remaining = target - nums[i]
+            if remaining in num_index:
+                rem_index = num_index[remaining]
+                result.append(i)
+                result.append(rem_index)
+                return result
+            num_index[current] = i 
