@@ -6,6 +6,7 @@ class Solution(object):
         """
         esum,dsum=0,0
         for x in nums:
+            esum+=x
             if x>9:
                 res=x
                 while res>0:
@@ -13,7 +14,6 @@ class Solution(object):
                     res //= 10
             else:
                 dsum+=x
-            esum+=x
         return abs(dsum-esum)
 
         
