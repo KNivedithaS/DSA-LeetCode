@@ -4,15 +4,8 @@ class Solution(object):
         :type moves: str
         :rtype: bool
         """
-        s=s1=0
-        for x in moves:
-            if x=="U":
-                s+=1
-            if x=="D":
-                s-=1
-            if x=="L":
-                s1+=1
-            if x=="R":
-                s1-=1
-        return s==s1==0
-        
+        n=moves
+        if (n.count('L')- n.count('R'))==0 and  (n.count('D')- n.count('U'))==0:
+            return True
+        else:
+            return False
